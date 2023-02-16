@@ -1,4 +1,48 @@
-Examples:
+# Segmentation examples
+
+## Spinal cord segmentation
+
+After running your analysis, check the Quality Control (QC) report by opening the file `./qc/index.html`. Use the "search" feature of the QC report to quickly jump to segmentations issues.
+
+#### 1. Assess the quality of segmentation
+
+If segmentation issues are noticed while checking the quality report, proceed to manual correction using the procedure below:
+
+1. In the QC report, search for `deepseg` to only display results of spinal cord segmentation.
+2. Review spinal cord segmentation.
+3. Click on the <kbd>F</kbd> key to indicate if the segmentation/label is OK ✅, needs manual correction ❌ or if the data is not usable ⚠️ (artifact). Two YML files, one for manual corrections and one for unusable data, will automatically be generated. 
+4. Download the YML by clicking on <kbd>Download QC Fails</kbd> and on <kbd>Download Qc Artifacts</kbd>. 
+
+The YML files will have the following format:
+
+YML file for correcting cord segmentation:
+
+```yaml
+FILES_SEG:
+  - sub-001_T1w.nii.gz
+  - sub-002_T2w.nii.gz
+```
+
+#### 2. Correct segmentations
+
+The workflow is the following:
+
+- Loop across subjects,
+- Load images listed in the YML file in FSLeyes/ITKsnap, and overlay the SC segmentation,
+- Adjust the SC segmentation using editing tools. Toggle the lesion overlay on/off to help validate the accuracy of the label (<kbd>cmd+F</kbd> on a Mac or <kbd>ctrl+F</kbd> on a Linux/Windows),
+- Save the mask
+
+Note: The `manual_correction.py` will automatically save manually-corrected segmentations under `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the BIDS convention.
+
+Example command:
+
+```bash
+python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -viewer fsleyes
+```
+
+After all corrections are done, you can generate a QC report by adding the flag `-qc-only-` to the command above. Note that SCT is required for generating QC report.
+
+Here is a video for correcting manual segmentation: [Youtube manual](https://www.youtube.com/watch?v=lB-F8WOHGeg)
 
 ## MS lesion segmentation
 
@@ -56,3 +100,9 @@ FILES_LESION:
   - sub-edm008_ses-M0_T2w.nii.gz
   - sub-edm010_ses-M0_T2w.nii.gz
 ```
+
+# Adding corrected segmentations to git-annex
+
+After you finish manual corrections, upload the manually-corrected segmentations to git-annex (see internal [documentation](https://intranet.neuro.polymtl.ca/data/git-datasets.html#upload)).
+
+You can use the `copy_files_to_derivatives.py` script provided within this repository to copy manually corrected labels (segmentations, disc labels, etc.) from your local derivatives/labels folder to the already existing git-annex BIDS dataset's derivatives/labels folder.
