@@ -6,7 +6,7 @@ Lesions are segmented on the PSIR or STIR contrasts (when available). The workfl
 
 - Loop across subjects,
 - Load PSIR/STIR in FSLeyes, and overlay the lesion segmentation (if it already exists),
-- Create/adjust the segmentation mask using editing tools. Toggle the lesion overlay on/off to help validate the accuracy of the label (<kbd>cmd+F</kbd> on a Mac or <kbd>ctrl+F</kbd> on a Windows),
+- Create/adjust the segmentation mask using editing tools. Toggle the lesion overlay on/off to help validate the accuracy of the label (<kbd>cmd+F</kbd> on a Mac or <kbd>ctrl+F</kbd> on a Linux/Windows),
 - Save the mask in FSLeyes
 
 Example command:
@@ -34,7 +34,7 @@ Lesions are segmented on one contrast (e.g., T2w), while the second contrast (su
 - Denoise T2w image
 - In FSLeyes, load the denoised T2w image first, then load PSIR/STIR in FSLeyes
 - Overlay the lesion segmentation (if it already exists),
-- Create/adjust the segmentation mask using editing tools. Toggle the contrasts and lesion overlays on/off to help validate the accuracy of the label (<kbd>cmd+F</kbd> on a Mac or <kbd>ctrl+F</kbd> on a Windows),
+- Create/adjust the segmentation mask using editing tools. Toggle the contrasts and lesion overlays on/off to help validate the accuracy of the label (<kbd>cmd+F</kbd> on a Mac or <kbd>ctrl+F</kbd> on a Linux/Windows),
 - Save the mask in FSLeyes
 - Remove the denoised T2w image
 
