@@ -23,6 +23,21 @@ FILES_SEG:
   - sub-002_T2w.nii.gz
 ```
 
+
+ℹ️ You can also correct segmentations across all subjects using the wildcard `*`, then the YML file will have the following format:
+
+```yaml
+FILES_SEG:
+  - sub-*_ses-M0_T2w.nii.gz
+```
+
+ℹ️ If your input images have been preprocessed (e.g., reoriented to RPI and resampled) and thus contain the suffix `_RPI_r`, YML file will have the following format. Also you will have to use the `-suffix-files-in _RPI_r` flag.
+
+```yaml
+FILES_SEG:
+  - sub-*_ses-M0_T2w_RPI_r.nii.gz
+```
+
 #### 2. Correct segmentations
 
 The workflow is the following:
