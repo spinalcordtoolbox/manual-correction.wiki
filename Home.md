@@ -55,7 +55,7 @@ Example command:
 python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -viewer fsleyes
 ```
 
-After all corrections are done, you can generate a QC report by adding the flag `-qc-only-` to the command above. Note that SCT is required for generating QC report.
+After all corrections are done, you can generate a QC report by adding the flag `-qc-only` to the command above. Note that SCT is required for generating QC report.
 
 Here is a video for correcting manual segmentation: [Youtube manual](https://www.youtube.com/watch?v=lB-F8WOHGeg)
 
