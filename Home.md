@@ -116,6 +116,8 @@ FILES_LESION:
   - sub-edm010_ses-M0_T2w.nii.gz
 ```
 
+ℹ️ You can also open an [additional orthoview](https://github.com/spinalcordtoolbox/manual-correction/issues/10) in FSLeyes using the `-fsleyes-second-orthoview` flag.
+
 # Adding corrected segmentations to git-annex
 
 After you finish manual corrections, upload the manually-corrected segmentations to git-annex (see internal [documentation](https://intranet.neuro.polymtl.ca/data/git-datasets.html#upload)).
