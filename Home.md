@@ -10,7 +10,7 @@ The workflow is the following:
 
 - Loop across subjects listed in the <CONFIG_FILE> YML file.
 - Correct the segmentation mask using editing tools. Tip: Toggle the lesion overlay on/off to help validate the accuracy of the label. 
-- Press <kbd>Save</kbd> button to save the manually corrected segmentation mask. Note: The `manual_correction.py` will automatically save manually-corrected segmentation masks under the `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the BIDS convention.
+- Press <kbd>Save</kbd> button to save the manually corrected segmentation mask. Note: The `manual_correction.py` will automatically save manually-corrected segmentation masks under the `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the [BIDS convention](https://bids-specification.readthedocs.io/en/stable/02-common-principles.html#storage-of-derived-datasets).
 
 ### Examples of <CONFIG_FILE> file:
 
