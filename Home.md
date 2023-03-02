@@ -47,11 +47,15 @@ FILES_SEG:
 
 ℹ️ Once all corrections are done, you can generate a QC report by adding the flag `-qc-only` to the command above. Note that SCT is required for generating QC report.
 
-ℹ️ Here is a video for correcting manual segmentation: [Youtube manual](https://www.youtube.com/watch?v=lB-F8WOHGeg)
-
 ℹ️ You can load an additional contrast using `-load-other-contrast` flag.
 
 ℹ️ You can open an [additional orthoview](https://github.com/spinalcordtoolbox/manual-correction/issues/10) in FSLeyes using the `--fsleyes-second-orthoview` flag.
+
+### Video tutorials
+
+Here is a video for correcting manual SC segmentation: [Youtube manual](https://www.youtube.com/watch?v=lB-F8WOHGeg)
+
+Here are several helpful videos reviewing how to correct manual MS lesion segmentations: [1](https://www.dropbox.com/s/j1f81vtmmmkddtv/Screen%20Recording%202023-01-09%20at%209.45.40%20AM.mov?dl=0), [2](https://www.dropbox.com/s/bm6vpcqe062t2j0/Screen%20Recording%202023-01-11%20at%201.54.36%20PM.mov?dl=0), [3](https://www.dropbox.com/s/00xjsk917wwkp7b/Screen%20Recording%202023-01-11%20at%202.20.58%20PM.mov?dl=0), [4](https://www.dropbox.com/s/3gkrfslf6gflsjg/Screen%20Recording%202023-01-11%20at%203.38.47%20PM.mov?dl=0).
 
 # Adding corrected segmentations to git-annex
 
