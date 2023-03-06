@@ -57,6 +57,34 @@ Here is a video for correcting manual SC segmentation: [Youtube manual](https://
 
 Here are several helpful videos reviewing how to correct manual MS lesion segmentations: [1](https://www.dropbox.com/s/j1f81vtmmmkddtv/Screen%20Recording%202023-01-09%20at%209.45.40%20AM.mov?dl=0), [2](https://www.dropbox.com/s/bm6vpcqe062t2j0/Screen%20Recording%202023-01-11%20at%201.54.36%20PM.mov?dl=0), [3](https://www.dropbox.com/s/00xjsk917wwkp7b/Screen%20Recording%202023-01-11%20at%202.20.58%20PM.mov?dl=0), [4](https://www.dropbox.com/s/3gkrfslf6gflsjg/Screen%20Recording%202023-01-11%20at%203.38.47%20PM.mov?dl=0).
 
+# Vertebral labeling corrections
+
+The workflow is the following:
+
+- Loop across subjects listed in the <CONFIG_FILE> YML file.
+- Correct the vertebral labeling based on the [labeling convention](https://spinalcordtoolbox.com/user_section/tutorials/registration-to-template/vertebral-labeling/labeling-conventions.html).
+- Press <kbd>Save and Quit</kbd> button to save the manually corrected vertebral labeling. Note: The `manual_correction.py` will automatically save manually-corrected vertebral labeling under the `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the [BIDS convention](https://bids-specification.readthedocs.io/en/stable/02-common-principles.html#storage-of-derived-datasets).
+
+Example command:
+
+```bash
+python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH>
+```
+
+### Example of <CONFIG_FILE> file:
+
+```yaml
+FILES_LABEL:
+  - sub-001_T2w.nii.gz
+  - sub-002_T2w.nii.gz
+```
+
+ℹ️ You can specify discs to label using `-label-disc-list` flag. 
+
+### Video tutorial
+
+Here is a video for correcting vertebral labeling: [Youtube manual](https://www.youtube.com/watch?v=bX9yWYTipO8)
+
 # Adding corrected segmentations to git-annex
 
 After you finish manual corrections, upload the manually-corrected segmentations to git-annex (see internal [documentation](https://intranet.neuro.polymtl.ca/data/git-datasets.html#upload)).
