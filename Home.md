@@ -22,6 +22,14 @@ FILES_SEG:
   - sub-002_T2w.nii.gz
 ```
 
+Gray matter segmentation corrections:
+
+```yaml
+FILES_GMSEG:
+  - sub-001_T2star.nii.gz
+  - sub-002_T2star.nii.gz
+```
+
 MS lesion corrections:
 
 ```yaml
