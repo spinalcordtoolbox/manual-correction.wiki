@@ -79,7 +79,7 @@ FILES_LABEL:
   - sub-002_T2w.nii.gz
 ```
 
-ℹ️ You can specify discs to label using `-label-disc-list` flag. 
+ℹ️ You can specify discs to label using `-label-disc-list` flag. For example, if you want to correct only the disc C2/C3, specify `-label-disc-list 3`.
 
 ### Video tutorial
 
