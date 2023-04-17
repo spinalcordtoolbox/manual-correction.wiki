@@ -89,6 +89,27 @@ FILES_LABEL:
 
 ℹ️ You can specify discs to label using `-label-disc-list` flag. For example, if you want to correct only the disc C2/C3, specify `-label-disc-list 3`.
 
+# Manual labeling of spinal cord compression
+This is an example on how to label spinal cord compressions in the axial image.
+
+The workflow is the following:
+
+1. Loop across subjects listed in the <CONFIG_FILE> YML file.
+2. Open the axial and sagittal images in FSLeyes.
+3. Look at the clinical data provided with compression information.
+4. Locate the compression in the sagittal view.
+5. In the axial view, toggle to the maximum compressed slice arround the compression
+6. Click on `alt`+`E` to open edit mode. Select size 1 and click on the pencil.
+7. Place label at the center of the slice of the axial image. 
+8. Repeat steps 4 to 8 for the number of compressions.
+9. Save and quit.
+
+Example command:
+
+```bash
+python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -viewer fsleyes -suffix-files-lesion _label-compression -load-other-contrast acq-sagittal_T2w
+```
+
 ### Video tutorial
 
 Here is a video for correcting vertebral labeling: [Youtube manual](https://www.youtube.com/watch?v=bX9yWYTipO8)
