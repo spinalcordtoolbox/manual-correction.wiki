@@ -89,6 +89,9 @@ FILES_LABEL:
 
 ℹ️ You can specify discs to label using `-label-disc-list` flag. For example, if you want to correct only the disc C2/C3, specify `-label-disc-list 3`.
 
+### Video tutorial
+
+Here is a video for correcting vertebral labeling: [Youtube manual](https://www.youtube.com/watch?v=bX9yWYTipO8)
 # Manual labeling of spinal cord compression
 This is an example on how to label spinal cord compressions in the axial image.
 
@@ -109,10 +112,6 @@ Example command:
 ```bash
 python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -viewer fsleyes -suffix-files-lesion _label-compression -load-other-contrast acq-sagittal_T2w
 ```
-
-### Video tutorial
-
-Here is a video for correcting vertebral labeling: [Youtube manual](https://www.youtube.com/watch?v=bX9yWYTipO8)
 
 # Adding corrected segmentations to git-annex
 
