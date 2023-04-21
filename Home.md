@@ -102,7 +102,7 @@ The workflow is the following:
 3. Look at the clinical data provided with compression information.
 4. Locate the compression in the sagittal view.
 5. In the axial view, toggle to the maximum compressed slice arround the compression
-6. Click on `alt`+`E` to open edit mode. Select size 1 and click on the pencil.
+6. Click on `alt`+`E` (Windows) or `option`+`E` (macOS) to open edit mode. Select size 1 and click on the pencil.
 7. Place label at the center of the spinal cord of the axial image. 
 8. Repeat steps 4 to 8 for the number of compressions.
 9. Save and quit.
