@@ -92,7 +92,9 @@ FILES_LABEL:
 ### Video tutorial
 
 Here is a video for correcting vertebral labeling: [Youtube manual](https://www.youtube.com/watch?v=bX9yWYTipO8)
+
 # Manual labeling of spinal cord compression
+
 This is an example on how to label spinal cord compressions in the axial image.
 
 The workflow is the following:
@@ -111,6 +113,32 @@ Example command:
 
 ```bash
 python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -viewer fsleyes -suffix-files-lesion _label-compression -load-other-contrast acq-sagittal_T2w
+```
+
+# Manual spinal cord centerline extraction
+
+Example command:
+
+```bash
+python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE>
+```
+
+The workflow is the following:
+
+- Loop across subjects listed in the <CONFIG_FILE> YML file.
+- The script opens a GUI that allows you to select a few points on the SC so as to extract the centerline. 
+- Press <kbd>Save and Quit</kbd> button to save the manually extracted centerline. Note: The `manual_correction.py` will automatically save the manually extracted centerline under the `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the [BIDS convention](https://bids-specification.readthedocs.io/en/stable/02-common-principles.html#storage-of-derived-datasets).
+
+ℹ️ Note that two centerline files (`.nii.gz` and `.csv`) will be generated
+
+### Examples of <CONFIG_FILE> file:
+
+Spinal cord centerline extraction:
+
+```yaml
+FILES_CENTERLINE:
+  - sub-001_T1w.nii.gz
+  - sub-002_T2w.nii.gz
 ```
 
 # Adding corrected segmentations to git-annex
