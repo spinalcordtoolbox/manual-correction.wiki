@@ -103,16 +103,26 @@ The workflow is the following:
 2. Open the axial and sagittal images in FSLeyes.
 3. Look at the clinical data provided with compression information.
 4. Locate the compression in the sagittal view.
-5. In the axial view, toggle to the maximum compressed slice arround the compression
+5. In the axial view, toggle to the maximum compressed slice around the compression
 6. Click on `alt`+`E` (Windows) or `option`+`E` (macOS) to open edit mode. Select size 1 and click on the pencil.
-7. Place label at the center of the spinal cord of the axial image. 
+7. Place the label at the center of the spinal cord of the axial image. 
 8. Repeat steps 4 to 8 for the number of compressions.
 9. Save and quit.
 
 Example command:
 
 ```bash
-python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -viewer fsleyes -suffix-files-lesion _label-compression -load-other-contrast acq-sagittal_T2w
+python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -load-other-contrast acq-sagittal_T2w
+```
+
+### Examples of <CONFIG_FILE> file:
+
+Spinal cord compression labeling:
+
+```yaml
+FILES_COMPRESSION:
+  - sub-001_acq-axial_T2w.nii.gz
+  - sub-002_acq-axial_T2w.nii.gz
 ```
 
 # Manual spinal cord centerline extraction
