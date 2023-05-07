@@ -156,3 +156,11 @@ FILES_CENTERLINE:
 After you finish manual corrections, upload the manually-corrected segmentations to git-annex (see internal [documentation](https://intranet.neuro.polymtl.ca/data/git-datasets.html#upload)).
 
 You can use the `copy_files_to_derivatives.py` script provided within this repository to copy manually corrected labels (segmentations, disc labels, etc.) from your local derivatives/labels folder to the already existing git-annex BIDS dataset's derivatives/labels folder.
+
+# Adding automatically generated and manually QC-ed SC segmentations to git-annex
+
+If automatically generated SC segmentations are fine and you just want to add them to git-annex, you can use `-add-seg-only` option of the `manual_correction.py` script. Example command:
+
+```bash
+python manual_correction.py -path-in <INPUT_PATH>/data_processed/ -path-out <OUTPUT_PATH>/<DATASET_NAME> -config <CONFIG_FILE> -add-seg-only
+```
