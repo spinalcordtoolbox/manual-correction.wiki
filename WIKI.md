@@ -1,4 +1,72 @@
-# Segmentation (SC/GM seg, MS/SCI lesions, etc.) corrections
+# Introduction
+
+This repository regroups various functions and scripts that are meant to simplify and help users when correcting MRI [BIDS](https://bids-specification.readthedocs.io/en/stable/) datasets. The types of corrections covered by this script are:
+- Segmentation:
+  - Spinal Cord(SC)
+  - Gray Matter (GM)
+  - Multiple Sclerosis (MS) lesion
+  - Spinal Cord Injury (SCI)
+- Labeling:
+  - Vertebral
+  - Spinal cord compression 
+
+Feedback and suggestions for improvement are highly appreciated. Feel free to open an issue to report bugs, propose new features, or ask questions.
+
+# What is the config file ??
+
+Several times in this wiki and in the code, mentions about a <CONFIG_FILE> will be made and understanding its objective is essential to understand how the different workflows work.
+
+This <CONFIG_FILE> is a yaml file where two main information are gathered:
+- An information about the type of correction wanted (i.e. FILES_SEG, FILES_LESION, FILES_LABEL...)
+- A list of all the images we want to correct/create new labels
+
+> Note: This last information is essential to be able to create label for only specific subjects in a dataset.
+
+Here is an example of a <CONFIG_FILE>:
+
+```yaml
+FILES_SEG:
+- sub-001_T1w.nii.gz
+- sub-002_T2w.nii.gz
+FILES_GMSEG:
+- sub-001_T1w.nii.gz
+- sub-002_T2w.nii.gz
+FILES_LESION:
+- sub-001_T1w.nii.gz
+- sub-002_T2w.nii.gz
+FILES_LABEL:
+- sub-001_T1w.nii.gz
+- sub-002_T1w.nii.gz
+FILES_COMPRESSION:
+- sub-001_T1w.nii.gz
+- sub-002_T1w.nii.gz
+FILES_PMJ:
+- sub-001_T1w.nii.gz
+- sub-002_T1w.nii.gz
+FILES_CENTERLINE:
+- sub-001_T1w.nii.gz
+- sub-002_T1w.nii.gz
+```
+
+# Workflows presentation
+
+In this section, several correction workflows will be introduced. However, even if the different workflows may have specific related features, the same principle steps will need to be applied by the user in each of these. 
+
+> Note: An assumption is made that the dataset being corrected is [BIDS](https://bids-specification.readthedocs.io/en/stable/) compliant.
+
+1. Creating a <CONFIG_FILE> with the information about:
+  - the type(s) of correction (FILES_SEG, FILES_LABEL...)
+  - the names or paths of all the niftii images that will be corrected
+2. Calling the `manual_correction.py` script
+3. Starting the corrections
+
+## How to correct/create segmentations (SC/GM seg, MS/SCI lesions, etc.)
+
+The workflow is the following:
+
+- Loop across subjects listed in the <CONFIG_FILE> YML file.
+- Correct the segmentation mask using editing tools. Tip: Toggle the lesion overlay on/off to help validate the accuracy of the label. 
+- Press <kbd>Save</kbd> button to save the manually corrected segmentation mask. Note: The `manual_correction.py` will automatically save manually-corrected segmentation masks under the `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the [BIDS convention](https://bids-specification.readthedocs.io/en/stable/02-common-principles.html#storage-of-derived-datasets).
 
 Example command:
 
@@ -6,11 +74,7 @@ Example command:
 python manual_correction.py -path-img <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH>
 ```
 
-The workflow is the following:
-
-- Loop across subjects listed in the <CONFIG_FILE> YML file.
-- Correct the segmentation mask using editing tools. Tip: Toggle the lesion overlay on/off to help validate the accuracy of the label. 
-- Press <kbd>Save</kbd> button to save the manually corrected segmentation mask. Note: The `manual_correction.py` will automatically save manually-corrected segmentation masks under the `derivatives/labels/` folder at the root of `OUTPUT_PATH` according to the [BIDS convention](https://bids-specification.readthedocs.io/en/stable/02-common-principles.html#storage-of-derived-datasets).
+T
 
 ### Examples of <CONFIG_FILE> file:
 
