@@ -3,7 +3,7 @@
 Example command:
 
 ```bash
-python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH>
+python manual_correction.py -path-img <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH>
 ```
 
 The workflow is the following:
