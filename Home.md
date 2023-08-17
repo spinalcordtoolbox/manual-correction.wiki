@@ -166,7 +166,7 @@ FILES_COMPRESSION:
   - sub-002_acq-axial_T2w.nii.gz
 ```
 
-## Manual spinal cord centerline extraction
+## Manual spinal cord centerline labeling
 
 Example command:
 
