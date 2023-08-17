@@ -192,6 +192,20 @@ FILES_CENTERLINE:
   - sub-002_T2w.nii.gz
 ```
 
+## Manual spinal nerve rootlets labeling
+
+The workflow is the following:
+1. Loop across subjects listed in the <CONFIG_FILE> YAML file.
+2. Open the image in FSLeyes.
+3. Locate spinal nerve rootlet number 2 -- in the sagittal plane, find vertebrae C1 and scroll through the sagittal slices to identify where the nerve exits the spinal canal through the intervertebral foramen
+4. Hide the sagittal plane to save space and zoom the axial plane
+5. Click on `alt`+`E` (Linux/Windows) or `option`+`E` (macOS) to open edit mode. Set the Selection size to 2 and the Fill value to 2. Click on the pencil and label the nerve.
+6. Once the nerve rootlet for spinal level number 2 is segmented, identify spinal nerve rootlet number 3 (see Step 3). Then, change the Fill value to 3 and label the nerve.
+7. Repeat Step 6 for each nerve rootlet. Do not forget to change the Fill value for each nerve!
+8. Save and quit.
+
+ℹ️ Note that we segment only the dorsal nerve rootlets.
+
 # Adding corrected segmentations to git-annex
 
 After you finish manual corrections, upload the manually-corrected segmentations to git-annex (see internal [documentation](https://intranet.neuro.polymtl.ca/data/git-datasets.html#upload)).
