@@ -136,7 +136,7 @@ Here is a video for correcting vertebral labeling: [Youtube manual](https://www.
 
 ## Manual labeling of spinal cord compression
 
-This is an example of how to label spinal cord compressions in the axial image.
+This is an example of how to label spinal cord compressions using sagittal and axial images.
 
 The workflow is the following:
 
@@ -155,6 +155,8 @@ Example command:
 ```bash
 python manual_correction.py -path-in <INPUT_PATH>/data_processed -config <CONFIG_FILE> -path-out <OUTPUT_PATH> -load-other-contrast acq-sagittal_T2w
 ```
+
+ℹ️ You can display sagittal and axial images in two separate ortho views: `View` -> `OrthoView` and then `Settings` -> `Ortho View 2` -> `View settings` -> `Display space`. See the video tutorial [here](https://www.dropbox.com/scl/fi/g90b5jnq7qjqcq5td5yan/fsleyes_two_ortho_views.mov?rlkey=eadel4dk6xowhg65ggk5dikte&dl=0).
 
 #### Example of <CONFIG_FILE> file:
 
