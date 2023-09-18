@@ -145,7 +145,7 @@ The workflow is the following:
 3. Look at the clinical data provided with compression information.
 4. Locate the compression in the sagittal view.
 5. In the axial view, toggle to the maximum compressed slice around the compression
-6. Click on `alt`+`E` (Windows) or `option`+`E` (macOS) to open edit mode. Select size 1 and click on the pencil.
+6. Press `alt`+`E` (Windows) or `option`+`E` (macOS) to open edit mode. Select size 1 and click on the pencil.
 7. Place the label at the center of the spinal cord of the axial image. 
 8. Repeat steps 4 to 8 for the number of compressions.
 9. Save and quit.
@@ -175,7 +175,7 @@ This is an example of how to label SCI lesions using sagittal and axial images.
 1. Loop across subjects listed in the <CONFIG_FILE> YAML file.
 2. Open the sagittal and axial images in FSLeyes.
 3. Display the sagittal and axial images in two separate ortho views: `View` -> `OrthoView` and then `Settings` -> `Ortho View 2` -> `View settings` -> `Display space`. See the video tutorial [here](https://www.dropbox.com/scl/fi/g90b5jnq7qjqcq5td5yan/fsleyes_two_ortho_views.mov?rlkey=eadel4dk6xowhg65ggk5dikte&dl=0).
-4. Use `alt`+`E` (Windows) or `option`+`E` (macOS/Linux) to open edit mode. Use fill value 1 and click on the pencil.
+4. Press `alt`+`E` (Windows) or `option`+`E` (macOS/Linux) to open edit mode. Use fill value 1 and click on the pencil.
 5. Segment the lesion in the sagittal image (i.e., in the left OrthoView with the sagittal plane). You can use the axial plane for additional information.
 6. Save the lesion with the `_lesion.nii.gz` suffix.
 7. If the subject also has apparent hemorrhage (T2w hypo-intensity), segment the hemorrhage as a new mask, i.e., in the sagittal plane, create a new mask (`Edit` -> `Create mask` or `cmd`+`N` (macOS/Linux)). Use fill value 1.
@@ -233,7 +233,7 @@ The workflow is the following:
 2. Open the image in FSLeyes.
 3. Locate spinal nerve rootlet number 2 -- in the sagittal plane, find vertebrae C1 and scroll through the sagittal slices to identify where the nerve exits the spinal canal through the intervertebral foramen
 4. Hide the sagittal plane to save space and zoom the axial plane
-5. Click on `alt`+`E` (Linux/Windows) or `option`+`E` (macOS) to open edit mode. Set the Selection size to 2 and the Fill value to 2. Click on the pencil and label the nerve.
+5. Press `alt`+`E` (Linux/Windows) or `option`+`E` (macOS) to open edit mode. Set the Selection size to 2 and the Fill value to 2. Click on the pencil and label the nerve.
 6. Once the nerve rootlet for spinal level number 2 is segmented, identify spinal nerve rootlet number 3 (see Step 3). Then, change the Fill value to 3 and label the nerve.
 7. Repeat Step 6 for each nerve rootlet. Do not forget to change the Fill value for each nerve!
 8. Save and quit.
