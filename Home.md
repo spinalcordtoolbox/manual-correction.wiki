@@ -168,6 +168,38 @@ FILES_COMPRESSION:
   - sub-002_acq-axial_T2w.nii.gz
 ```
 
+## Manual labeling of SCI lesions
+
+This is an example of how to label SCI lesions using sagittal and axial images.
+
+1. Loop across subjects listed in the <CONFIG_FILE> YAML file.
+2. Open the sagittal and axial images in FSLeyes.
+3. Display the sagittal and axial images in two separate ortho views: `View` -> `OrthoView` and then `Settings` -> `Ortho View 2` -> `View settings` -> `Display space`. See the video tutorial [here](https://www.dropbox.com/scl/fi/g90b5jnq7qjqcq5td5yan/fsleyes_two_ortho_views.mov?rlkey=eadel4dk6xowhg65ggk5dikte&dl=0).
+4. Use `alt`+`E` (Windows) or `option`+`E` (macOS/Linux) to open edit mode. Use fill value 1 and click on the pencil.
+5. Segment the lesion in the sagittal image (i.e., in the left OrthoView with the sagittal plane). You can use the axial plane for additional information.
+6. Save the lesion with the `_lesion.nii.gz` suffix.
+7. If the subject also has apparent hemorrhage (T2w hypo-intensity), segment the hemorrhage as a new mask, i.e., in the sagittal plane, create a new mask (`Edit` -> `Create mask` or `cmd`+`N` (macOS/Linux)). Use fill value 1.
+8. Save the hemorrhage with the `lesion_hemorrhage.nii.gz` suffix.
+
+ℹ️ Be careful about switching between the overlays when segmenting the lesion and hemorrhage.
+
+Example command:
+
+```bash
+python manual_correction.py -path-in <INPUT_PATH>/<DATASET> -config <CONFIG_FILE> -load-other-contrast acq-axial_T2w
+```
+
+#### Example of <CONFIG_FILE> file:
+
+SCI lesion segmentation:
+
+```yaml
+FILES_LESION:
+  - sub-001_acq-sag_T2w.nii.gz
+  - sub-002_acq-sag_T2w.nii.gz
+  - sub-003_acq-sag_T2w.nii.gz
+```
+
 ## Manual spinal cord centerline labeling
 
 Example command:
