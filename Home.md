@@ -80,6 +80,8 @@ FILES_LESION:
   - sub-edm010_ses-M0_PSIR.nii.gz
 ```
 
+Examples of MS lesion corrections: [1](https://github.com/ivadomed/canproco/issues/39#issuecomment-1924592214)
+
 Spinal cord segmentation corrections across all subjects using the wildcard `*`:
 
 ```yaml
