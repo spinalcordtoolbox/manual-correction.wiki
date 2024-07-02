@@ -30,6 +30,9 @@ FILES_COMPRESSION:
 FILES_PMJ:
 - sub-001_T1w.nii.gz
 - sub-002_T1w.nii.gz
+FILES_ROOTLETS:
+- sub-001_T1w.nii.gz
+- sub-002_T1w.nii.gz
 FILES_CENTERLINE:
 - sub-001_T1w.nii.gz
 - sub-002_T1w.nii.gz
